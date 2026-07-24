@@ -19,7 +19,12 @@ test("explore route is blocked but search route is allowed", async ({ page }) =>
 
   await page.goto(fixtureUrl("/explore/search/", { enablePause: "false" }));
   await expect(page.locator("#instagram-calm-overlay")).toHaveCount(0);
+  await expect(page.locator("#feed-section")).toBeHidden();
+  await expect(page.locator("#search-helper")).toBeVisible();
+
+  await page.goto(fixtureUrl("/explore/search/keyword/?q=campus", { enablePause: "false" }));
   await expect(page.locator("#feed-section")).toBeVisible();
+  await expect(page.locator("#search-helper")).toBeVisible();
 });
 
 test("reels feed is blocked while direct reel pages stay allowed", async ({ page }) => {

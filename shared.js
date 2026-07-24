@@ -52,6 +52,10 @@
     return `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(normalized)}`;
   }
 
+  function isEmptySearchPage(pathname) {
+    return /^\/explore\/search\/?$/.test(pathname || "");
+  }
+
   function normalizePauseSeconds(value, fallback = DEFAULT_SETTINGS.pauseSeconds) {
     const parsed = Number.parseInt(value, 10);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
@@ -133,6 +137,7 @@
     normalizeText,
     sanitizeUsername,
     buildSearchUrl,
+    isEmptySearchPage,
     normalizePauseSeconds,
     getRouteType,
     isDirectPostPage,

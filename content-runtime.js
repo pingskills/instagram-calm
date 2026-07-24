@@ -14,6 +14,7 @@
     normalizeText,
     sanitizeUsername,
     buildSearchUrl,
+    isEmptySearchPage: isEmptySearchPagePath,
     getRouteType: getRouteTypeForPath,
     isDirectPostPage: isDirectPostPagePath,
     shouldBlockRoute,
@@ -243,6 +244,7 @@
 
     function applyCalmMode() {
       const route = getRouteType();
+      const isEmptySearchPage = isEmptySearchPagePath(runtimeWindow.location.pathname);
       const existingOverlay = runtimeDocument.getElementById(OVERLAY_ID);
 
       if (shouldBlockRoute(route)) {
@@ -254,6 +256,11 @@
       revealMainChildren();
       revealSuggestionContainers();
       revealCommentContainers();
+
+      if (isEmptySearchPage) {
+        hideEmptySearchRecommendations();
+        return;
+      }
 
       if (shouldHideSuggestionsForRoute(settings, route)) {
         hideSuggestions();
@@ -383,6 +390,25 @@
 
     function openSearch(query = "") {
       runtimeWindow.location.href = buildSearchUrl(query);
+    }
+
+    function hideEmptySearchRecommendations() {
+      const main = getMainElement();
+      if (!main) {
+        return;
+      }
+
+      for (const child of Array.from(main.children)) {
+        if (child.querySelector("form, input, textarea")) {
+          continue;
+        }
+
+        const linkCount = child.querySelectorAll("a").length;
+        const mediaCount = child.querySelectorAll("img, video").length;
+        if (linkCount >= 1 || mediaCount >= 1) {
+          child.classList.add(HIDDEN_CLASS);
+        }
+      }
     }
 
     function hideSuggestions() {
