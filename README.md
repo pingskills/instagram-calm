@@ -1,6 +1,6 @@
 # Instagram Calm
 
-Chrome extension for a balanced Instagram setup:
+Chrome and Microsoft Edge extension for a balanced Instagram setup:
 
 - keeps search, profile pages, and standard post pages available
 - blocks the home feed
@@ -13,7 +13,9 @@ Chrome extension for a balanced Instagram setup:
 
 ## Install locally
 
-1. Open `chrome://extensions`
+This extension uses standard Chromium Manifest V3 APIs and works in current Chrome and Microsoft Edge releases.
+
+1. Open `chrome://extensions` in Chrome or `edge://extensions` in Microsoft Edge
 2. Enable `Developer mode`
 3. Click `Load unpacked`
 4. Select this folder
