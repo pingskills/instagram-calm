@@ -258,7 +258,7 @@
       revealCommentContainers();
 
       if (isEmptySearchPage) {
-        hideEmptySearchRecommendations();
+        hideEmptySearchPage(existingOverlay);
         return;
       }
 
@@ -303,6 +303,28 @@
 
       clearOverlay();
       main.appendChild(buildOverlay(route));
+    }
+
+    function hideEmptySearchPage(existingOverlay) {
+      const main = getMainElement();
+      if (!main) {
+        return;
+      }
+
+      main.style.position = "relative";
+
+      for (const child of Array.from(main.children)) {
+        if (child.id !== OVERLAY_ID) {
+          child.classList.add(HIDDEN_CLASS);
+        }
+      }
+
+      if (existingOverlay && existingOverlay.dataset.route === "empty-search") {
+        return;
+      }
+
+      clearOverlay();
+      main.appendChild(buildOverlay("empty-search"));
     }
 
     function clearOverlay() {
@@ -390,25 +412,6 @@
 
     function openSearch(query = "") {
       runtimeWindow.location.href = buildSearchUrl(query);
-    }
-
-    function hideEmptySearchRecommendations() {
-      const main = getMainElement();
-      if (!main) {
-        return;
-      }
-
-      for (const child of Array.from(main.children)) {
-        if (child.querySelector("form, input, textarea")) {
-          continue;
-        }
-
-        const linkCount = child.querySelectorAll("a").length;
-        const mediaCount = child.querySelectorAll("img, video").length;
-        if (linkCount >= 1 || mediaCount >= 1) {
-          child.classList.add(HIDDEN_CLASS);
-        }
-      }
     }
 
     function hideSuggestions() {

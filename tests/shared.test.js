@@ -96,6 +96,12 @@ test("overlay copy exists for every blocked route", () => {
   }
 });
 
+test("overlay copy exists for the empty search surface", () => {
+  const copy = shared.getOverlayCopy("empty-search");
+  assert.ok(copy.title);
+  assert.ok(copy.body);
+});
+
 test("label sets include the recommendation/comment markers used by the heuristics", () => {
   assert.ok(shared.SUGGESTION_LABELS.includes("Suggested for you"));
   assert.ok(shared.RELATED_LABELS.includes("More posts"));
