@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  min-width: 340px;
+}
+
+.popup {
+  padding: 16px;
+}
+
+.popup-header {
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  color: #93c5fd;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.summary {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  padding: 14px;
+}
+
+.toggle-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.toggle-row + .toggle-row {
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+
+.toggle-row-stacked {
+  align-items: flex-start;
+}
+
+.toggle-row strong,
+.toggle-row small {
+  display: block;
+}
+
+.toggle-row small {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 4px;
+  max-width: 230px;
+}
+
+input[type="checkbox"] {
+  accent-color: #38bdf8;
+  height: 18px;
+  width: 18px;
+}
+
+.inline-controls {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+select {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 10px;
+  color: #f8fafc;
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+.profile-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.profile-form input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 12px;
+  color: #f8fafc;
+  flex: 1;
+  font-size: 14px;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.profile-form button,
+.quick-links button {
+  background: #f8fafc;
+  border: 0;
+  border-radius: 12px;
+  color: #0f172a;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 12px;
+}
+
+.quick-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.quick-links button {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  flex: 1;
+  font-weight: 600;
+  min-width: 92px;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}

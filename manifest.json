@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Calm",
+  "short_name": "IG Calm",
+  "version": "1.1.0",
+  "minimum_chrome_version": "114",
+  "description": "Balanced Instagram access: keep search, profiles, and posts while blocking home, Explore, and Reels.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_title": "Instagram Calm",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://instagram.com/*"
+      ],
+      "js": [
+        "shared.js",
+        "content-runtime.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

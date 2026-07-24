@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instagram Calm Fixture</title>
+    <style>
+      body {
+        background: #f8fafc;
+        color: #0f172a;
+        font-family: Arial, sans-serif;
+        margin: 0;
+      }
+
+      nav,
+      main,
+      article,
+      section,
+      aside,
+      form {
+        border: 1px solid #cbd5e1;
+        margin: 12px;
+        padding: 12px;
+      }
+
+      nav {
+        display: flex;
+        gap: 12px;
+      }
+
+      .fixture-media {
+        background: linear-gradient(135deg, #93c5fd, #c4b5fd);
+        height: 80px;
+        width: 80px;
+      }
+
+      a,
+      button {
+        cursor: pointer;
+      }
+    </style>
+    <script>
+      (function initFixtureGlobals() {
+        const params = new URLSearchParams(window.location.search);
+        const route = params.get("route") || "/";
+
+        const readBoolean = (name, fallback) => {
+          if (!params.has(name)) {
+            return fallback;
+          }
+
+          return params.get(name) === "true";
+        };
+
+        const readNumber = (name, fallback) => {
+          if (!params.has(name)) {
+            return fallback;
+          }
+
+          const parsed = Number.parseInt(params.get(name), 10);
+          return Number.isFinite(parsed) ? parsed : fallback;
+        };
+
+        window.__fixtureSettings = {
+          allowDMs: readBoolean("allowDMs", true),
+          hideSuggestions: readBoolean("hideSuggestions", true),
+          hideRelatedPosts: readBoolean("hideRelatedPosts", true),
+          hideComments: readBoolean("hideComments", false),
+          enablePause: readBoolean("enablePause", true),
+          pauseSeconds: readNumber("pauseSeconds", 5)
+        };
+
+        window.__fixtureRoute = route;
+        window.chrome = {
+          storage: {
+            local: {
+              get(defaults, callback) {
+                callback({ ...defaults, ...window.__fixtureSettings });
+              }
+            },
+            onChanged: {
+              addListener() {}
+            }
+          }
+        };
+      })();
+    </script>
+    <script src="/shared.js"></script>
+    <script src="/content-runtime.js"></script>
+  </head>
+  <body>
+    <nav>
+      <button aria-label="Search">Search</button>
+      <a href="#notifications">Notifications</a>
+      <a href="#messages">Messages</a>
+    </nav>
+    <main role="main">
+      <section id="feed-section" data-testid="feed-section">
+        <h2>Home feed content</h2>
+        <div class="fixture-media"></div>
+        <a href="#post-1">Post link</a>
+        <a href="#post-2">Another link</a>
+      </section>
+
+      <section id="suggested-section" data-testid="suggested-section">
+        <h2>Suggested for you</h2>
+        <div class="fixture-media"></div>
+        <a href="#suggested-1">Suggestion 1</a>
+        <a href="#suggested-2">Suggestion 2</a>
+      </section>
+
+      <section id="related-section" data-testid="related-section">
+        <h2>More posts</h2>
+        <div class="fixture-media"></div>
+        <a href="#related-1">Related 1</a>
+        <a href="#related-2">Related 2</a>
+      </section>
+
+      <article id="post-article" data-testid="post-article">
+        <h2>Direct post</h2>
+        <section id="comment-summary" data-testid="comment-summary">
+          <span>View all comments</span>
+          <a href="#comment-list">12 comments</a>
+          <button type="button">Comment</button>
+        </section>
+
+        <form id="comment-form" data-testid="comment-form">
+          <textarea aria-label="Add a comment"></textarea>
+          <button type="submit">Post</button>
+        </form>
+      </article>
+    </main>
+
+    <script>
+      (async function bootFixture() {
+        window.history.replaceState({}, "", window.__fixtureRoute);
+        const runtime = window.InstagramCalmContentRuntime.createRuntime({
+          window,
+          document,
+          chrome: window.chrome
+        });
+        window.__fixtureRuntime = runtime;
+        await runtime.init();
+      })();
+    </script>
+  </body>
+</html>

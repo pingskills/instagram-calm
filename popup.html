@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instagram Calm</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup-header">
+        <p class="eyebrow">Balanced mode</p>
+        <h1>Instagram Calm</h1>
+        <p class="summary">Search, profiles, and posts stay available. Home, Explore, and Reels stay blocked.</p>
+      </header>
+
+      <section class="card">
+        <label class="toggle-row">
+          <span>
+            <strong>Allow Direct Messages</strong>
+            <small>Keep the inbox available for actual communication.</small>
+          </span>
+          <input id="allowDMs" type="checkbox" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Hide Suggestions</strong>
+            <small>Trim recommended profiles and related sections when possible.</small>
+          </span>
+          <input id="hideSuggestions" type="checkbox" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Hide Related Posts</strong>
+            <small>Hide "More posts" and other recommendation-heavy follow-on sections.</small>
+          </span>
+          <input id="hideRelatedPosts" type="checkbox" />
+        </label>
+
+        <label class="toggle-row">
+          <span>
+            <strong>Hide Comments</strong>
+            <small>Reduce direct-post distractions by hiding comment UI where possible.</small>
+          </span>
+          <input id="hideComments" type="checkbox" />
+        </label>
+
+        <div class="toggle-row toggle-row-stacked">
+          <span>
+            <strong>Mindful Pause</strong>
+            <small>Add a short countdown before actions unlock on blocked surfaces.</small>
+          </span>
+          <div class="inline-controls">
+            <input id="enablePause" type="checkbox" />
+            <select id="pauseSeconds" aria-label="Pause length">
+              <option value="3">3s</option>
+              <option value="5">5s</option>
+              <option value="10">10s</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Search Instagram</h2>
+        <form id="searchForm" class="profile-form">
+          <input id="searchQuery" name="searchQuery" placeholder="club name, username, topic" spellcheck="false" type="text" />
+          <button type="submit">Search</button>
+        </form>
+
+        <h2>Jump to a profile</h2>
+        <form id="profileForm" class="profile-form">
+          <input id="username" name="username" placeholder="username or @username" spellcheck="false" type="text" />
+          <button type="submit">Open</button>
+        </form>
+        <div class="quick-links">
+          <button data-url="https://www.instagram.com/" type="button">Open Instagram</button>
+          <button data-url="https://www.instagram.com/explore/search/" type="button">Open Search</button>
+          <button data-url="https://www.instagram.com/direct/inbox/" type="button">Open Messages</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup-helpers.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
