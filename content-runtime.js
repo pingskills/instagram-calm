@@ -14,7 +14,6 @@
     normalizeText,
     sanitizeUsername,
     buildSearchUrl,
-    isEmptySearchPage: isEmptySearchPagePath,
     getRouteType: getRouteTypeForPath,
     isDirectPostPage: isDirectPostPagePath,
     shouldBlockRoute,
@@ -244,7 +243,6 @@
 
     function applyCalmMode() {
       const route = getRouteType();
-      const isEmptySearchPage = isEmptySearchPagePath(runtimeWindow.location.pathname);
       const existingOverlay = runtimeDocument.getElementById(OVERLAY_ID);
 
       if (shouldBlockRoute(route)) {
@@ -256,11 +254,6 @@
       revealMainChildren();
       revealSuggestionContainers();
       revealCommentContainers();
-
-      if (isEmptySearchPage) {
-        hideEmptySearchPage(existingOverlay);
-        return;
-      }
 
       if (shouldHideSuggestionsForRoute(settings, route)) {
         hideSuggestions();
@@ -303,28 +296,6 @@
 
       clearOverlay();
       main.appendChild(buildOverlay(route));
-    }
-
-    function hideEmptySearchPage(existingOverlay) {
-      const main = getMainElement();
-      if (!main) {
-        return;
-      }
-
-      main.style.position = "relative";
-
-      for (const child of Array.from(main.children)) {
-        if (child.id !== OVERLAY_ID) {
-          child.classList.add(HIDDEN_CLASS);
-        }
-      }
-
-      if (existingOverlay && existingOverlay.dataset.route === "empty-search") {
-        return;
-      }
-
-      clearOverlay();
-      main.appendChild(buildOverlay("empty-search"));
     }
 
     function clearOverlay() {

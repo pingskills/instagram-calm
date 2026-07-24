@@ -48,13 +48,6 @@ test("search URL builder keeps empty search on the search surface and encodes qu
   );
 });
 
-test("empty search page detection matches only the blank search surface", () => {
-  assert.equal(shared.isEmptySearchPage("/explore/search/"), true);
-  assert.equal(shared.isEmptySearchPage("/explore/search"), true);
-  assert.equal(shared.isEmptySearchPage("/explore/search/keyword/"), false);
-  assert.equal(shared.isEmptySearchPage("/campus_club/"), false);
-});
-
 test("username sanitizer removes leading at-signs and trailing slashes", () => {
   assert.equal(shared.sanitizeUsername("@campus_club/"), "campus_club");
   assert.equal(shared.sanitizeUsername("  @@radio_station//  "), "radio_station");
@@ -94,12 +87,6 @@ test("overlay copy exists for every blocked route", () => {
     assert.ok(copy.title);
     assert.ok(copy.body);
   }
-});
-
-test("overlay copy exists for the empty search surface", () => {
-  const copy = shared.getOverlayCopy("empty-search");
-  assert.ok(copy.title);
-  assert.ok(copy.body);
 });
 
 test("label sets include the recommendation/comment markers used by the heuristics", () => {

@@ -18,14 +18,8 @@ test("explore route is blocked but search route is allowed", async ({ page }) =>
   await expect(page.locator("#instagram-calm-overlay h1")).toHaveText("Explore is off");
 
   await page.goto(fixtureUrl("/explore/search/", { enablePause: "false" }));
-  await expect(page.locator("#instagram-calm-overlay h1")).toHaveText("Search is ready");
-  await expect(page.locator("#feed-section")).toBeHidden();
-  await expect(page.locator("#search-helper")).toBeHidden();
-
-  await page.goto(fixtureUrl("/explore/search/keyword/?q=campus", { enablePause: "false" }));
   await expect(page.locator("#instagram-calm-overlay")).toHaveCount(0);
   await expect(page.locator("#feed-section")).toBeVisible();
-  await expect(page.locator("#search-helper")).toBeVisible();
 });
 
 test("reels feed is blocked while direct reel pages stay allowed", async ({ page }) => {

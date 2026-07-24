@@ -52,10 +52,6 @@
     return `https://www.instagram.com/explore/search/keyword/?q=${encodeURIComponent(normalized)}`;
   }
 
-  function isEmptySearchPage(pathname) {
-    return /^\/explore\/search\/?$/.test(pathname || "");
-  }
-
   function normalizePauseSeconds(value, fallback = DEFAULT_SETTINGS.pauseSeconds) {
     const parsed = Number.parseInt(value, 10);
     return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
@@ -113,16 +109,14 @@
       home: "Home feed is off",
       explore: "Explore is off",
       reels: "Reels are off",
-      "blocked-dms": "Messages are off",
-      "empty-search": "Search is ready"
+      "blocked-dms": "Messages are off"
     };
 
     const bodyMap = {
       home: "Instagram Calm keeps the algorithmic home feed hidden. Search, profile pages, and direct post links still work.",
       explore: "Explore is one of the easiest ways to drift into recommendation loops. Use Search instead, or jump straight to a profile.",
       reels: "Reels stay blocked in balanced mode. You can still search for accounts, open profiles, and visit direct post pages.",
-      "blocked-dms": "Direct Messages are disabled in the popup settings right now. Turn them back on if you need them.",
-      "empty-search": "Type a search or jump straight to a profile. Instagram Calm keeps the blank search page clear until you ask for something specific."
+      "blocked-dms": "Direct Messages are disabled in the popup settings right now. Turn them back on if you need them."
     };
 
     return {
@@ -139,7 +133,6 @@
     normalizeText,
     sanitizeUsername,
     buildSearchUrl,
-    isEmptySearchPage,
     normalizePauseSeconds,
     getRouteType,
     isDirectPostPage,
